@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f4ee">
+  <meta name="description" content="Una guía visual de computadoras y celulares de última generación: potencia, diseño y tecnología para todos los días.">
+  <title>Próxima Generación | Tecnología que mueve</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17231f;
+      --muted: #64716c;
+      --paper: #f3f4ee;
+      --white: #fffefa;
+      --green: #c6f36b;
+      --line: #dce1d8;
+      --orange: #fa704d;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Trebuchet MS", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+
+    .topbar {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; letter-spacing: .04em; }
+    .brand-mark { width: 28px; height: 28px; display: grid; place-items: center; background: var(--green); border-radius: 50%; font-size: 15px; }
+    .nav { display: flex; align-items: center; gap: 32px; color: #48534e; font-size: 13px; }
+    .nav a:hover { color: #000; }
+    .nav-cta { padding: 11px 16px; border: 1px solid var(--ink); border-radius: 3px; color: var(--ink); font-weight: 700; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1.03fr;
+      gap: 44px;
+      align-items: center;
+      padding-block: 52px 68px;
+    }
+    .eyebrow { display: flex; align-items: center; gap: 9px; color: #557342; text-transform: uppercase; letter-spacing: .15em; font-size: 10px; font-weight: 800; }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--orange); }
+    h1 { max-width: 560px; margin: 20px 0 18px; font: 400 clamp(46px, 6vw, 78px)/.98 var(--serif); letter-spacing: -.045em; }
+    h1 em { color: #68884d; font-weight: 400; }
+    .hero-copy { max-width: 445px; color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .hero-actions { display: flex; align-items: center; gap: 22px; margin-top: 28px; }
+    .button { display: inline-flex; align-items: center; gap: 18px; padding: 14px 18px; border-radius: 3px; background: var(--ink); color: white; font-size: 12px; font-weight: 700; }
+    .button span { color: var(--green); font-size: 17px; }
+    .text-link { font-size: 12px; font-weight: 700; border-bottom: 1px solid #9fa9a2; padding-bottom: 4px; }
+    .hero-visual { position: relative; min-height: 420px; overflow: hidden; background: #d8e0d1; }
+    .hero-visual img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: center; }
+    .image-tag { position: absolute; bottom: 18px; left: 18px; padding: 9px 12px; background: var(--white); font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .image-index { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 42px; aspect-ratio: 1; background: var(--green); border-radius: 50%; font: 16px var(--serif); }
+
+    .ticker { background: var(--green); overflow: hidden; }
+    .ticker-inner { min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 22px; white-space: nowrap; font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .ticker span { display: inline-flex; align-items: center; gap: 10px; }
+    .ticker b { color: #638443; font-size: 16px; }
+
+    .section { padding-block: 78px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .section-kicker { color: #76817b; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h2 { margin: 10px 0 0; font: 400 clamp(32px, 4vw, 48px)/1.05 var(--serif); letter-spacing: -.035em; }
+    .section-note { max-width: 280px; margin: 0 0 3px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .product { background: var(--white); min-width: 0; }
+    .product-photo { position: relative; height: 218px; overflow: hidden; background: #e4e9e1; }
+    .product-photo img { height: 100%; object-fit: cover; transition: transform .45s ease; }
+    .product:hover .product-photo img { transform: scale(1.035); }
+    .product-type { position: absolute; top: 12px; left: 12px; padding: 7px 9px; background: rgba(255,254,250,.94); font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+    .product-info { padding: 17px 17px 19px; }
+    .product-info h3 { margin: 0 0 8px; font: 400 21px var(--serif); }
+    .product-info p { min-height: 57px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .specs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 15px; }
+    .specs span { padding: 6px 8px; border: 1px solid var(--line); font-size: 9px; color: #4a5750; }
+
+    .feature { display: grid; grid-template-columns: 1fr 1fr; min-height: 390px; background: #1d2b25; color: white; }
+    .feature-copy { display: flex; flex-direction: column; justify-content: center; padding: 54px clamp(28px, 6vw, 78px); }
+    .feature .section-kicker { color: var(--green); }
+    .feature h2 { max-width: 440px; margin-top: 16px; }
+    .feature-copy > p { max-width: 430px; color: #c0cbc4; font-size: 13px; line-height: 1.8; }
+    .feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 20px; margin-top: 15px; }
+    .feature-list div { display: flex; align-items: center; gap: 9px; color: #e4ebe5; font-size: 11px; }
+    .feature-list b { color: var(--green); font-size: 15px; font-weight: 400; }
+    .feature-image { min-height: 390px; background: #293a32; }
+    .feature-image img { height: 100%; object-fit: cover; }
+
+    .guide { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; padding-block: 78px; border-bottom: 1px solid var(--line); }
+    .guide-intro p { max-width: 300px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .guide-items { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 34px; }
+    .guide-item { border-top: 1px solid #bcc5bd; padding-top: 12px; }
+    .guide-item small { color: #758078; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .guide-item h3 { margin: 8px 0 6px; font: 400 19px var(--serif); }
+    .guide-item p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+
+    footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 26px; color: #66716b; font-size: 10px; }
+    footer strong { color: var(--ink); }
+
+    @media (max-width: 850px) {
+      .hero { gap: 26px; grid-template-columns: .95fr 1.05fr; }
+      .hero-visual { min-height: 360px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .product-photo { height: 250px; }
+      .ticker-inner span:last-child { display: none; }
+      .guide { gap: 35px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 32px, 460px); }
+      .topbar { height: 62px; }
+      .nav { gap: 15px; }
+      .nav a:not(.nav-cta) { display: none; }
+      .nav-cta { padding: 9px 11px; font-size: 11px; }
+      .hero { grid-template-columns: 1fr; padding-block: 42px 38px; }
+      h1 { max-width: 420px; font-size: clamp(48px, 13vw, 68px); }
+      .hero-copy { font-size: 13px; }
+      .hero-visual { min-height: 300px; }
+      .ticker-inner { justify-content: flex-start; min-height: 48px; gap: 25px; font-size: 9px; }
+      .ticker span:nth-child(3) { display: none; }
+      .section { padding-block: 55px; }
+      .section-head { display: block; }
+      .section-note { margin-top: 12px; }
+      .product-grid { gap: 10px; }
+      .product-photo { height: 170px; }
+      .product-info { padding: 13px; }
+      .product-info h3 { font-size: 18px; }
+      .product-info p { min-height: 72px; font-size: 10px; }
+      .specs { gap: 5px; }
+      .specs span { font-size: 8px; padding: 5px 6px; }
+      .feature { grid-template-columns: 1fr; }
+      .feature-copy { padding: 42px 25px; }
+      .feature-image { min-height: 260px; }
+      .guide { grid-template-columns: 1fr; gap: 25px; padding-block: 55px; }
+      .guide-items { gap: 22px 18px; }
+      footer { align-items: flex-start; flex-direction: column; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="#inicio" aria-label="Próxima Generación, inicio"><span class="brand-mark">+</span> PRÓXIMA GENERACIÓN</a>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#computadoras">Computadoras</a>
+      <a href="#celulares">Celulares</a>
+      <a href="#guia" class="nav-cta">La guía rápida <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="inicio">
+      <div>
+        <div class="eyebrow">Tecnología, en su mejor momento</div>
+        <h1>Lo nuevo.<br>Lo que viene.<br><em>Lo que importa.</em></h1>
+        <p class="hero-copy">Una mirada clara a las computadoras y los celulares que están definiendo la próxima generación: más capaces, más conectados y pensados para acompañarte todo el día.</p>
+        <div class="hero-actions">
+          <a class="button" href="#computadoras">Explorar dispositivos <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#guia">Ver qué buscar</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Computadora portátil moderna sobre un escritorio de trabajo" fetchpriority="high">
+        <span class="image-tag">Ideas que toman forma</span>
+        <span class="image-index" aria-hidden="true">01</span>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Tecnologías destacadas">
+      <div class="ticker-inner wrap">
+        <span>IA integrada <b>✳</b></span>
+        <span>Pantallas OLED <b>✳</b></span>
+        <span>Rendimiento eficiente <b>✳</b></span>
+        <span>Conectividad 5G <b>✳</b></span>
+      </div>
+    </div>
+
+    <section class="section wrap" id="computadoras">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">01 / Computadoras</div>
+          <h2>Potencia para cada proyecto.</h2>
+        </div>
+        <p class="section-note">Del trabajo móvil a la creación profesional: encuentra el formato que encaja con tu día.</p>
+      </div>
+      <div class="product-grid">
+        <article class="product">
+          <div class="product-photo">
+            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Laptop delgada y ligera" loading="lazy">
+            <span class="product-type">Para llevar</span>
+          </div>
+          <div class="product-info">
+            <h3>Ultraligera</h3>
+            <p>Un equipo liviano, silencioso y con batería para pasar del café a la sala de reuniones.</p>
+            <div class="specs"><span>Neural processing unit (NPU)</span><span>OLED</span><span>Todo el día</span></div>
+          </div>
+        </article>
+        <article class="product">
+          <div class="product-photo">
+            <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Computadora portátil para trabajo creativo" loading="lazy">
+            <span class="product-type">Para crear</span>
+          </div>
+          <div class="product-info">
+            <h3>Estación creativa</h3>
+            <p>Más memoria y gráficos potentes para edición, diseño, modelado y multitarea intensa.</p>
+            <div class="specs"><span>GPU dedicada</span><span>Color preciso</span><span>32 GB o más</span></div>
+          </div>
+        </article>
+        <article class="product">
+          <div class="product-photo">
+            <img src="https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Configuración de computadora de escritorio" loading="lazy">
+            <span class="product-type">Para jugar</span>
+          </div>
+          <div class="product-info">
+            <h3>PC de alto rendimiento</h3>
+            <p>Gráficos fluidos, refrigeración cuidada y componentes que puedes actualizar con el tiempo.</p>
+            <div class="specs"><span>GPU de nueva gen.</span><span>Alta tasa de refresco</span></div>
+          </div>
+        </article>
+        <article class="product">
+          <div class="product-photo">
+            <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Laptop compacta para uso cotidiano" loading="lazy">
+            <span class="product-type">Para todos los días</span>
+          </div>
+          <div class="product-info">
+            <h3>Híbrida 2 en 1</h3>
+            <p>Pantalla táctil y diseño convertible para alternar entre apuntes, lectura y videollamadas.</p>
+            <div class="specs"><span>Táctil</span><span>Lápiz opcional</span><span>Versátil</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="feature" id="celulares">
+      <div class="feature-copy">
+        <div class="section-kicker">02 / Celulares</div>
+        <h2>Una cámara. Un estudio. Un mundo entero.</h2>
+        <p>Los smartphones de última generación combinan fotografía computacional, pantallas brillantes y herramientas de inteligencia artificial en un formato que cabe en tu bolsillo.</p>
+        <div class="feature-list">
+          <div><b>✳</b> Cámaras con zoom avanzado</div>
+          <div><b>✳</b> Asistencia de IA en el dispositivo</div>
+          <div><b>✳</b> Pantallas de alta frecuencia</div>
+          <div><b>✳</b> Baterías de carga rápida</div>
+        </div>
+      </div>
+      <div class="feature-image">
+        <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Teléfono inteligente de diseño actual" loading="lazy">
+      </div>
+    </section>
+
+    <section class="guide wrap" id="guia">
+      <div class="guide-intro">
+        <div class="section-kicker">Antes de elegir</div>
+        <h2>Compra por lo que haces.</h2>
+        <p>Las mejores especificaciones son las que resuelven tus necesidades. Cuatro puntos para comparar con cabeza.</p>
+      </div>
+      <div class="guide-items">
+        <article class="guide-item">
+          <small>01 / Rendimiento</small>
+          <h3>Piensa en tu rutina</h3>
+          <p>Para navegar y estudiar, prioriza fluidez y autonomía. Para edición o juegos, busca más memoria y gráficos dedicados.</p>
+        </article>
+        <article class="guide-item">
+          <small>02 / Pantalla</small>
+          <h3>Mira más allá del tamaño</h3>
+          <p>OLED ofrece negros profundos; una tasa de refresco alta hace que el desplazamiento y los juegos se vean más suaves.</p>
+        </article>
+        <article class="guide-item">
+          <small>03 / Inteligencia artificial</small>
+          <h3>Revisa qué hace de verdad</h3>
+          <p>La NPU acelera tareas compatibles. Comprueba qué funciones están disponibles en tu idioma, región y aplicaciones.</p>
+        </article>
+        <article class="guide-item">
+          <small>04 / Durabilidad</small>
+          <h3>El soporte también cuenta</h3>
+          <p>Compara años de actualizaciones, garantía, reparabilidad y disponibilidad de repuestos antes de decidir.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span><strong>PRÓXIMA GENERACIÓN</strong> · Guía tecnológica</span>
+    <span>El futuro se usa todos los días.</span>
+  </footer>
+</body>
+</html>
